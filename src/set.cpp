@@ -5,62 +5,108 @@
 
 Set::Set() = default;
 
-bool Set::empty() const noexcept {
+bool Set::empty() const noexcept
+{
     return elements_.empty();
 }
 
-std::size_t Set::size() const noexcept {
+std::size_t Set::size() const noexcept
+{
     return elements_.size();
 }
 
-bool Set::contains(int value) const {
-    (void)value;
-    throw std::logic_error("Student implementation required: contains");
+bool Set::contains(int value) const
+{
+    return containsInternal(value);
 }
 
-bool Set::insert(int value) {
-    (void)value;
-    throw std::logic_error("Student implementation required: insert");
+bool Set::insert(int value)
+{
+    if (containsInternal(value))
+    {
+        return false;
+    }
+    elements_.push_back(value);
+    return true;
 }
 
-bool Set::erase(int value) {
-    (void)value;
-    throw std::logic_error("Student implementation required: erase");
+bool Set::erase(int value)
+{
+    auto it = std::find(elements_.begin(), elements_.end(), value);
+    if (it == elements_.end())
+    {
+        return false;
+    }
+    elements_.erase(it);
+    return true;
 }
 
-void Set::clear() {
-    throw std::logic_error("Student implementation required: clear");
+void Set::clear()
+{
+    elements_.clear();
 }
 
-std::vector<int> Set::toVector() const {
-    throw std::logic_error("Student implementation required: toVector");
+std::vector<int> Set::toVector() const
+{
+    std::vector<int> sorted = elements_;
+    std::sort(sorted.begin(), sorted.end());
+    return sorted;
 }
 
-bool Set::isSubsetOf(const Set& other) const {
-    (void)other;
-    throw std::logic_error("Student implementation required: isSubsetOf");
+bool Set::isSubsetOf(const Set &other) const
+{
+    for (int value : elements_)
+    {
+        if (!other.containsInternal(value))
+        {
+            return false;
+        }
+    }
+    return true;
 }
 
-bool Set::equals(const Set& other) const {
-    (void)other;
-    throw std::logic_error("Student implementation required: equals");
+bool Set::equals(const Set &other) const
+{
+    return isSubsetOf(other) && other.isSubsetOf(*this);
 }
 
-Set Set::unionWith(const Set& other) const {
-    (void)other;
-    throw std::logic_error("Student implementation required: unionWith");
+Set Set::unionWith(const Set &other) const
+{
+    Set result = *this;
+    for (int value : other.elements_)
+    {
+        result.insert(value);
+    }
+    return result;
 }
 
-Set Set::intersectionWith(const Set& other) const {
-    (void)other;
-    throw std::logic_error("Student implementation required: intersectionWith");
+Set Set::intersectionWith(const Set &other) const
+{
+    Set result;
+    for (int value : elements_)
+    {
+        if (other.containsInternal(value))
+        {
+            result.elements_.push_back(value);
+        }
+    }
+    return result;
 }
 
-Set Set::difference(const Set& other) const {
-    (void)other;
-    throw std::logic_error("Student implementation required: difference");
+Set Set::difference(const Set &other) const
+{
+    Set result;
+    for (int value : elements_)
+    {
+        if (!other.containsInternal(value))
+        {
+            result.elements_.push_back(value);
+        }
+    }
+    return result;
 }
 
-bool Set::containsInternal(int value) const {
+bool Set::containsInternal(int value) const
+{
     return std::find(elements_.begin(), elements_.end(), value) != elements_.end();
 }

@@ -6,18 +6,18 @@ Students must implement a set abstraction over integer values and reason careful
 ## Required operations
 Students should implement and analyze:
 
-- `insert(value)`
-- `contains(value)`
-- `erase(value)`
-- `clear()`
-- `size()`
-- `empty()`
-- `toVector()`
-- `equals(other)`
-- `isSubsetOf(other)`
-- `unionWith(other)`
-- `intersectionWith(other)`
-- `difference(other)`
+- `insert(value):` `O(n)`
+- `contains(value)`: `O(n)`
+- `erase(value)`: ``O(n)`
+- `clear()`: `O(n)`
+- `size()`: `O(1)`
+- `empty()`: `O(1)`
+- `toVector()`: `O(n log n)`
+- `equals(other)`: `O(n . m)`
+- `isSubsetOf(other)`: `O(n . m)`
+- `unionWith(other)`: `O(n+m . (n+m))`
+- `intersectionWith(other)`: `O(n.m)`
+- `difference(other)`: `O(n . m)`
 
 ## Analysis expectations
 Students should explain:
@@ -41,3 +41,7 @@ Students should discuss:
 
 ## Short writing prompt
 In a brief paragraph, explain when a set is preferable to a vector or list, and describe how a hash-based set differs from a balanced-tree set in both performance and guarantees.
+
+The Set stores uniquq integers in an unsorted std::vectore<int>. Uniqueness is applied at insertion: insert calls a private helper containsInternal, which scans the vector and appends the value only if it does not extist.
+
+All other operation uses that helper function again. tovector is the only operation where order matters. It copies the elements and sorts the copy, so callers et a sorted vector while the internal order stay untouched. The intersection and difference operations push directly into the result, becuase their inputs are already unique and a second duplicate check would be a wasted work. 
